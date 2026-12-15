@@ -267,7 +267,7 @@ h1 { margin-bottom: 0; font-size: clamp(42px, 5.2vw, 68px); font-weight: 800; le
 .inquiry-form textarea { min-height: 112px; resize: vertical; }.inquiry-form input:focus, .inquiry-form select:focus, .inquiry-form textarea:focus { background: #fff; border-color: var(--accent-teal); outline: 0; box-shadow: 0 0 0 3px rgba(27,152,184,.12); }
 .form-submit { width: 100%; border: 0; cursor: pointer; }
 .form-submit:disabled { cursor: wait; opacity: .7; }
-.form-status { min-height: 18px; margin: -3px 0 0; color: #85908b; font-size: 9px; line-height: 1.6; }.form-status.is-error { color: #b63a27; }.form-status.is-success { color: #26734e; }
+.form-status { min-height: 18px; margin: -3px 0 0; color: #85908b; font-size: 10px; line-height: 1.7; }.form-status a { color: var(--primary-dark); font-weight: 800; text-decoration: underline; }.form-status.is-error, .form-status.is-success { padding: 10px 12px; color: var(--primary-dark); background: var(--bg-cream); border-left: 3px solid var(--accent-orange); }.form-status.is-success { border-left-color: var(--primary-dark); }
 .contact-cta-section { background: #f3f1ec; }
 .contact-cta { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 30px; background: #fff; border: 1px solid var(--line); border-radius: 5px; }
 .contact-cta h2 { margin-bottom: 6px; font-size: 24px; font-weight: 800; letter-spacing: -.04em; }.contact-cta p:last-child { margin-bottom: 0; color: var(--muted); font-size: 11px; }

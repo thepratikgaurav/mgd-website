@@ -22,15 +22,16 @@
       </div>
       <div class="contact-form-card"><p class="eyebrow">Write to us</p><h2>Send an inquiry</h2><p class="form-intro">Use this form for volunteer, student sponsorship, scholarship-support and partnership inquiries.</p>
         <form class="inquiry-form" action="https://api.web3forms.com/submit" method="POST" data-web3forms-form>
-          <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-          <input type="hidden" name="subject" value="Website inquiry - Mata Ganeshi Devi Trust">
-          <input type="hidden" name="from_name" value="Mata Ganeshi Devi Trust Website">
+          <input type="hidden" name="access_key" value="cb6bed21-f182-42e2-ad10-90d643da2c7a">
+          <input type="hidden" name="subject" value="New Inquiry — Mata Ganeshi Devi Educational &amp; Social Welfare Trust">
+          <input type="hidden" name="from_name" value="MGD Trust Website">
+          <input type="checkbox" name="botcheck" style="display: none;">
           <label for="full-name">Full Name <span aria-hidden="true">*</span><input id="full-name" name="name" type="text" autocomplete="name" required></label>
           <label for="phone">Phone / WhatsApp <span aria-hidden="true">*</span><input id="phone" name="phone" type="tel" autocomplete="tel" required></label>
           <label for="email">Email Address <span aria-hidden="true">*</span><input id="email" name="email" type="email" autocomplete="email" required></label>
           <label for="interest">Interest Area <span aria-hidden="true">*</span><select id="interest" name="interest_area" required><option value="" selected disabled>Select an area</option><option>Volunteer on Ground</option><option>Educational / Scholarship Support</option><option>CSR / Institutional Partnership</option><option>General Inquiry</option></select></label>
           <label for="message">Message <span aria-hidden="true">*</span><textarea id="message" name="message" rows="5" required></textarea></label>
-          <button class="button button-primary form-submit" type="submit">Send inquiry <span aria-hidden="true">→</span></button>
+          <button class="button button-primary form-submit" type="submit"><span data-submit-label>Send inquiry</span> <span aria-hidden="true">→</span></button>
           <p class="form-status" role="status" aria-live="polite">Please do not include sensitive financial information in your message.</p>
         </form>
       </div>

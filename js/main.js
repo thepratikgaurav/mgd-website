@@ -158,18 +158,43 @@
   if (form instanceof HTMLFormElement) {
     const status = form.querySelector(".form-status");
     const submitButton = form.querySelector('button[type="submit"]');
+    const submitLabel = submitButton?.querySelector("[data-submit-label]");
+    const subjectInput = form.querySelector('input[name="subject"]');
+    const interestInput = form.querySelector('[name="interest_area"]');
+    const subjectBase = "New Inquiry — Mata Ganeshi Devi Educational & Social Welfare Trust";
+    const updateSubject = () => {
+      if (subjectInput instanceof HTMLInputElement) {
+        const interest = interestInput instanceof HTMLSelectElement ? interestInput.value : "";
+        subjectInput.value = interest ? `${subjectBase} — ${interest}` : subjectBase;
+      }
+    };
+    const showFallback = (message) => {
+      if (!status) return;
+      status.replaceChildren(document.createTextNode(`${message} WhatsApp: `));
+      const whatsappLink = document.createElement("a");
+      whatsappLink.href = "https://wa.me/919507890788";
+      whatsappLink.target = "_blank";
+      whatsappLink.rel = "noopener noreferrer";
+      whatsappLink.textContent = "+91 95078 90788";
+      const emailLink = document.createElement("a");
+      emailLink.href = "mailto:mgdedutrust@gmil.com";
+      emailLink.textContent = "mgdedutrust@gmil.com";
+      status.append(whatsappLink, document.createTextNode(" or email "), emailLink, document.createTextNode("."));
+      status.classList.add("is-error");
+    };
+
+    interestInput?.addEventListener("change", updateSubject);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const accessKey = form.querySelector('input[name="access_key"]')?.value.trim();
-      if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
-        if (status) {
-          status.textContent = "The inquiry form is not active yet. Please email mgdedutrust@gmil.com while the Trust adds its Web3Forms access key.";
-          status.classList.add("is-error");
-        }
+      if (!accessKey) {
+        showFallback("The inquiry form is not configured yet.");
         return;
       }
 
       if (submitButton) submitButton.disabled = true;
+      if (submitLabel) submitLabel.textContent = "Sending...";
+      updateSubject();
       if (status) {
         status.textContent = "Sending your inquiry…";
         status.classList.remove("is-error", "is-success");
@@ -191,12 +216,11 @@
           status.classList.add("is-success");
         }
       } catch (error) {
-        if (status) {
-          status.textContent = error instanceof Error ? error.message : "The inquiry could not be sent. Please email mgdedutrust@gmil.com.";
-          status.classList.add("is-error");
-        }
+        const message = error instanceof Error ? error.message : "The inquiry could not be sent.";
+        showFallback(`${message} Please try again.`);
       } finally {
         if (submitButton) submitButton.disabled = false;
+        if (submitLabel) submitLabel.textContent = "Send inquiry";
       }
     });
   }
