@@ -1,0 +1,79 @@
+media:
+  - name: trust-images
+    label: Trust images
+    categories:
+      - image
+    input: assets/images
+    output: assets/images
+  - name: trust-documents
+    label: Public documents
+    categories:
+      - document
+    input: assets/docs
+    output: assets/docs
+
+content:
+  - name: gallery
+    label: Gallery page and photos
+    type: file
+    path: gallery.html
+    format: code
+
+  - name: activity-updates
+    label: Activity updates
+    type: file
+    path: content/activities.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Activity title
+        type: string
+        required: true
+      - name: date
+        label: Activity date
+        type: date
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - education
+            - environment
+            - community
+      - name: summary
+        label: Update
+        type: text
+      - name: photos
+        label: Photos
+        type: image
+        list: true
+        options:
+          media: trust-images
+      - name: photo_alt
+        label: Photo description
+        type: string
+
+  - name: public-documents
+    label: Public PDF documents
+    type: collection
+    path: content/documents
+    filename: "{fields.slug}.json"
+    format: json
+    fields:
+      - name: title
+        label: Document name
+        type: string
+        required: true
+      - name: slug
+        label: Document slug
+        type: string
+        required: true
+      - name: pdf
+        label: Approved PDF
+        type: file
+        options:
+          media: trust-documents
+          extensions:
+            - pdf

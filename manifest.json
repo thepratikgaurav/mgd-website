@@ -1,0 +1,17 @@
+{
+  "name": "Mata Ganeshi Devi Educational and Social Welfare Trust",
+  "short_name": "MGD Trust",
+  "description": "Rural education and community welfare in Mairwa Dham, Siwan, Bihar.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#0A2220",
+  "icons": [
+    {
+      "src": "assets/images/mgd-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
