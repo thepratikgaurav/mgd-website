@@ -163,7 +163,7 @@
       const accessKey = form.querySelector('input[name="access_key"]')?.value.trim();
       if (!accessKey || accessKey === "YOUR_WEB3FORMS_ACCESS_KEY") {
         if (status) {
-          status.textContent = "The inquiry form is not active yet. Please email info.vkvmairwa@gmail.com while the Trust adds its Web3Forms access key.";
+          status.textContent = "The inquiry form is not active yet. Please email mgdedutrust@gmil.com while the Trust adds its Web3Forms access key.";
           status.classList.add("is-error");
         }
         return;
@@ -192,7 +192,7 @@
         }
       } catch (error) {
         if (status) {
-          status.textContent = error instanceof Error ? error.message : "The inquiry could not be sent. Please email info.vkvmairwa@gmail.com.";
+          status.textContent = error instanceof Error ? error.message : "The inquiry could not be sent. Please email mgdedutrust@gmil.com.";
           status.classList.add("is-error");
         }
       } finally {
