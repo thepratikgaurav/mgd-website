@@ -32,8 +32,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .header-inner { display: flex; min-height: 84px; align-items: center; justify-content: space-between; gap: 30px; }
 .brand { display: inline-flex; min-width: 0; align-items: center; gap: 12px; }
 .brand img { width: 54px; height: 54px; object-fit: contain; }
-.brand-copy { display: flex; flex-direction: column; line-height: 1.35; }
-.brand-copy strong { color: var(--primary-dark); font-size: 13px; font-weight: 800; letter-spacing: -.025em; }
+.brand-copy { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-copy strong { max-width: 280px; color: var(--primary-dark); font-size: 1.05rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; text-wrap: balance; }
 .brand-copy small { margin-top: 4px; color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .primary-nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 29px); }
 .primary-nav a { position: relative; padding: 10px 0; color: #465450; font-size: 12px; font-weight: 700; white-space: nowrap; transition: color .2s ease; }
@@ -275,14 +275,14 @@ h1 { margin-bottom: 0; font-size: clamp(42px, 5.2vw, 68px); font-weight: 800; le
 .floating-whatsapp { bottom: 70px; background: #168657; }.floating-call { bottom: 18px; background: var(--primary-dark); }.floating-contact > span:first-child { font-size: 14px; }
 
 @media (max-width: 1020px) {
-  .header-inner { gap: 18px; }.brand img { width: 48px; height: 48px; }.brand-copy strong { max-width: 185px; font-size: 11px; }.primary-nav { gap: 15px; }.primary-nav a { font-size: 10px; }
+  .header-inner { gap: 18px; }.brand img { width: 48px; height: 48px; }.brand-copy strong { max-width: 260px; font-size: .95rem; }.primary-nav { gap: 15px; }.primary-nav a { font-size: 10px; }
   .hero-grid { min-height: 520px; }.focus-grid { grid-template-columns: repeat(2,1fr); }.focus-card { min-height: 225px; }.focus-card p { min-height: 54px; }
   .initiative-row { grid-template-columns: 62px 1fr 190px; gap: 23px; }.initiative-art { min-height: 160px; }
   .footer-main { gap: 35px; }.contact-layout { gap: 32px; }.governance-layout { gap: 34px; }
 }
 @media (max-width: 760px) {
   .container { width: min(100% - 36px, var(--container)); }
-  .header-inner { min-height: 72px; }.brand img { width: 45px; height: 45px; }.brand-copy strong { max-width: none; font-size: 11px; }.brand-copy small { font-size: 8px; }
+  .header-inner { min-height: 72px; }.brand img { width: 45px; height: 45px; }.brand-copy strong { max-width: 280px; font-size: .95rem; }.brand-copy small { font-size: 8px; }
   .menu-toggle { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: transparent; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
   .menu-toggle > span:not(.sr-only) { width: 17px; height: 2px; background: var(--primary-dark); transition: transform .2s ease, opacity .2s ease; }
   .menu-toggle[aria-expanded="true"] > span:nth-last-child(3) { transform: translateY(7px) rotate(45deg); }.menu-toggle[aria-expanded="true"] > span:nth-last-child(2) { opacity: 0; }.menu-toggle[aria-expanded="true"] > span:nth-last-child(1) { transform: translateY(-7px) rotate(-45deg); }
@@ -303,7 +303,7 @@ h1 { margin-bottom: 0; font-size: clamp(42px, 5.2vw, 68px); font-weight: 800; le
   .contact-layout { grid-template-columns: 1fr; gap: 33px; }.contact-form-card { padding: 22px 17px; }.contact-cta { align-items: flex-start; flex-direction: column; padding: 23px 19px; }.floating-contact { right: 10px; }
 }
 @media (max-width: 420px) {
-  .container { width: calc(100% - 30px); }.brand-copy strong { max-width: 220px; font-size: 10px; }.hero h1 { font-size: 42px; }.hero-description { font-size: 12px; }.button-row .button { min-height: 44px; padding: 0 14px; font-size: 10px; }
+  .container { width: calc(100% - 30px); }.brand-copy strong { max-width: 210px; font-size: .95rem; }.hero h1 { font-size: 42px; }.hero-description { font-size: 12px; }.button-row .button { min-height: 44px; padding: 0 14px; font-size: 10px; }
   .focus-grid, .gallery-grid { grid-template-columns: 1fr; }.focus-card { min-height: 0; }.focus-card h3, .focus-card p { min-height: 0; }.gallery-image { height: 205px; }.gallery-caption strong { font-size: 10px; }.gallery-caption small { font-size: 9px; }
   .hero-art { min-height: 275px; }.hero-art-ring { width: 230px; }.hero-art-center { width: 130px; height: 130px; }.art-card-top { left: 0; }.art-card-bottom { right: 0; }
 }
