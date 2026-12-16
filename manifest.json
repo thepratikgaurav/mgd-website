@@ -8,7 +8,7 @@
   "theme_color": "#0A2220",
   "icons": [
     {
-      "src": "assets/images/mgd-icon.png",
+      "src": "assets/images/mgd-logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
