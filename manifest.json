@@ -8,8 +8,8 @@
   "theme_color": "#0A2220",
   "icons": [
     {
-      "src": "assets/images/mgd-logo.png",
-      "sizes": "512x512",
+      "src": "assets/images/favicon.png",
+      "sizes": "1080x1080",
       "type": "image/png",
       "purpose": "any"
     }
