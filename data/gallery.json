@@ -1,53 +1,18 @@
 {
   "photos": [
     {
-      "title": "Learning at Vivekanand Kendriya Vidyalaya",
-      "description": "Learning & education at Mairwa Dham.",
-      "category": "Education",
-      "date": "",
-      "image": "assets/images/gallery-placeholder.svg"
-    },
-    {
-      "title": "Ek Ped Maa Ke Naam plantation drive",
-      "description": "Ek Ped Maa Ke Naam environment drive.",
+      "title": "Campus Plantation Drive",
+      "description": "Planting saplings today for a greener tomorrow",
       "category": "Environment",
-      "date": "",
-      "image": "assets/images/gallery-placeholder.svg"
-    },
-    {
-      "title": "Community outreach and engagement",
-      "description": "Community outreach event.",
-      "category": "Community Events",
-      "date": "",
-      "image": "assets/images/gallery-placeholder.svg"
-    },
-    {
-      "title": "Students exploring and learning together",
-      "description": "Student activities and learning beyond class.",
-      "category": "Education",
-      "date": "",
-      "image": "assets/images/gallery-placeholder.svg"
-    },
-    {
-      "title": "Working together for a cleaner community",
-      "description": "Community cleanliness campaign.",
-      "category": "Environment",
-      "date": "",
-      "image": "assets/images/gallery-placeholder.svg"
-    },
-    {
-      "title": "Youth participation in the community",
-      "description": "Youth and community event.",
-      "category": "Community Events",
-      "date": "",
-      "image": "assets/images/gallery-placeholder.svg"
-    },
-    {
-      "title": "Campus Plantation Drive 2025",
-      "description": "Campus plantation drive supporting a greener community.",
-      "category": "Environment",
-      "date": "2025",
+      "date": "August 2025",
       "image": "assets/images/plantation-drive-2025.jpeg"
+    },
+    {
+      "title": "Educational Exposure Tour to Patna",
+      "description": "Exploring and learning beyond the classroom",
+      "category": "Education",
+      "date": "February 2026",
+      "image": "assets/images/patna-zoo-6.jpeg"
     }
   ]
 }
