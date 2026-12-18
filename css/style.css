@@ -225,9 +225,16 @@ h1 { margin-bottom: 0; font-size: clamp(42px, 5.2vw, 68px); font-weight: 800; le
 .placeholder-copy { position: relative; z-index: 2; display: none; color: #37504a; font-size: 11px; font-weight: 800; line-height: 1.7; text-align: center; }
 .placeholder-copy small { color: #657771; font-size: 9px; font-weight: 600; }
 .gallery-tone-education .gallery-image { background: linear-gradient(145deg,#e7e9d8,#bbc9ae); }.gallery-tone-environment .gallery-image { background: linear-gradient(145deg,#dcedea,#a8cbc0); }.gallery-tone-community .gallery-image { background: linear-gradient(145deg,#f0e2d4,#dcbba0); }
-.gallery-caption { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 15px; }
-.gallery-caption strong, .gallery-caption small { display: block; }.gallery-caption strong { color: var(--primary-dark); font-size: 10px; }.gallery-caption small { margin-top: 3px; color: #85908b; font-size: 9px; }
+.gallery-caption { display: flex; min-height: 100px; flex-direction: column; justify-content: space-between; gap: 10px; padding: 12px 15px; }
+.gallery-caption strong, .gallery-caption small { display: block; }.gallery-caption strong { color: var(--primary-dark); font-size: 10px; }.gallery-caption small { color: #85908b; font-size: 9px; }
+.gallery-description { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.gallery-meta { display: flex; align-items: center; gap: 8px; }
+.gallery-category-badge { padding: 4px 8px; color: var(--primary-dark); background: #e8eee7; border-radius: 20px; font-size: 8px; font-weight: 800; }
+.gallery-tone-environment .gallery-category-badge { color: #24594a; background: #e2f0e9; }
+.gallery-tone-community .gallery-category-badge { color: #76543b; background: #f4e9dc; }
+.gallery-date { margin-left: auto; }
 .gallery-open { color: var(--accent-orange); font-size: 16px; }
+.gallery-status { margin: 0 0 20px; color: var(--muted); font-size: 12px; text-align: center; }
 .gallery-note { margin: 23px 0 0; color: #7b8883; font-size: 10px; text-align: center; }
 .lightbox { width: min(720px, calc(100% - 32px)); max-width: none; padding: 18px; color: var(--text); background: #fff; border: 0; border-radius: 6px; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
 .lightbox::backdrop { background: rgba(4,18,16,.78); backdrop-filter: blur(3px); }
@@ -235,6 +242,7 @@ h1 { margin-bottom: 0; font-size: clamp(42px, 5.2vw, 68px); font-weight: 800; le
 .lightbox-visual { display: grid; min-height: 350px; place-items: center; color: #546962; background: linear-gradient(145deg,#e8eee7,#c7d8ce); border-radius: 3px; font-size: 12px; font-weight: 700; }
 .lightbox-visual img { width: 100%; max-height: 70vh; object-fit: contain; }
 .lightbox-title { margin: 13px 0 0; color: var(--primary-dark); font-size: 12px; font-weight: 800; }
+.lightbox-description { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
 
 .governance-layout { display: grid; grid-template-columns: .72fr 1.28fr; align-items: start; gap: 60px; }
 .governance-intro > p:not(.eyebrow) { margin-top: 17px; color: var(--muted); font-size: 12px; line-height: 1.9; }

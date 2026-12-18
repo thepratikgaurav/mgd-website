@@ -16,8 +16,38 @@ content:
   - name: gallery
     label: Gallery page and photos
     type: file
-    path: gallery.html
-    format: code
+    path: data/gallery.json
+    format: json
+    fields:
+      - name: photos
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+          - name: category
+            label: Category
+            type: select
+            options:
+              values:
+                - Education
+                - Environment
+                - Community Events
+          - name: date
+            label: Date
+            type: string
+          - name: image
+            label: Image
+            type: image
+            required: true
+            options:
+              media: trust-images
 
   - name: activity-updates
     label: Activity updates

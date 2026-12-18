@@ -91,67 +91,180 @@
       });
   }
 
+  const galleryGrid = document.querySelector(".gallery-grid");
+  const galleryStatus = document.querySelector("[data-gallery-status]");
   const filterButtons = document.querySelectorAll("[data-filter]");
-  const galleryItems = document.querySelectorAll(".gallery-item[data-category]");
-  document.querySelectorAll(".gallery-image img").forEach((image) => {
-    const galleryImage = image.parentElement;
-    if (image.getAttribute("src")?.endsWith("gallery-placeholder.svg")) {
-      galleryImage?.classList.add("is-placeholder");
-    }
-    image.addEventListener("error", () => {
-      image.hidden = true;
-      galleryImage?.classList.add("is-placeholder");
-    });
-  });
+  const galleryCategories = {
+    education: { label: "Education", slug: "education", placeholder: "Education photo" },
+    environment: { label: "Environment", slug: "environment", placeholder: "Environment photo" },
+    "community events": { label: "Community Events", slug: "community", placeholder: "Community photo" }
+  };
 
-  if (filterButtons.length && galleryItems.length) {
+  if (galleryGrid) {
+    const applyGalleryFilter = () => {
+      const activeFilter = document.querySelector("[data-filter].is-active")?.dataset.filter || "all";
+      galleryGrid.querySelectorAll(".gallery-item").forEach((item) => {
+        item.hidden = activeFilter !== "all" && item.dataset.category !== activeFilter;
+      });
+    };
+
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        const category = button.dataset.filter;
         filterButtons.forEach((filterButton) => {
           const isActive = filterButton === button;
           filterButton.classList.toggle("is-active", isActive);
           filterButton.setAttribute("aria-pressed", String(isActive));
         });
-        galleryItems.forEach((item) => {
-          item.hidden = category !== "all" && item.dataset.category !== category;
-        });
+        applyGalleryFilter();
       });
     });
-  }
 
-  const lightbox = document.querySelector(".lightbox");
-  if (lightbox instanceof HTMLDialogElement) {
-    const lightboxTitle = lightbox.querySelector(".lightbox-title");
-    const lightboxVisual = lightbox.querySelector(".lightbox-visual");
-    const closeButton = lightbox.querySelector(".lightbox-close");
+    const lightbox = document.querySelector(".lightbox");
+    const lightboxTitle = lightbox?.querySelector(".lightbox-title");
+    const lightboxDescription = lightbox?.querySelector(".lightbox-description");
+    const lightboxVisual = lightbox?.querySelector(".lightbox-visual");
+    const closeButton = lightbox?.querySelector(".lightbox-close");
 
-    galleryItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        const image = item.querySelector("img");
-        const title = item.dataset.title || "Gallery photo";
-        if (lightboxTitle) lightboxTitle.textContent = title;
-        if (lightboxVisual) {
-          lightboxVisual.replaceChildren();
-          if (image && image.getAttribute("src") !== "assets/images/gallery-placeholder.svg" && !image.hidden && image.complete && image.naturalWidth > 0) {
-            const preview = document.createElement("img");
-            preview.src = image.currentSrc || image.src;
-            preview.alt = image.alt;
-            lightboxVisual.append(preview);
-          } else {
+    galleryGrid.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element) || !(lightbox instanceof HTMLDialogElement)) return;
+      const item = event.target.closest(".gallery-item");
+      if (!item) return;
+
+      const image = item.querySelector("img");
+      if (lightboxTitle) lightboxTitle.textContent = item.dataset.title || "Gallery photo";
+      if (lightboxDescription) lightboxDescription.textContent = item.dataset.description || "";
+      if (lightboxVisual) {
+        lightboxVisual.replaceChildren();
+        if (image && !image.hidden && !image.getAttribute("src")?.endsWith("gallery-placeholder.svg")) {
+          const preview = document.createElement("img");
+          preview.src = image.currentSrc || image.src;
+          preview.alt = image.alt;
+          preview.addEventListener("error", () => {
             const fallback = document.createElement("span");
             fallback.textContent = "Approved photo will appear here";
-            lightboxVisual.append(fallback);
-          }
+            lightboxVisual.replaceChildren(fallback);
+          }, { once: true });
+          lightboxVisual.append(preview);
+        } else {
+          const fallback = document.createElement("span");
+          fallback.textContent = "Approved photo will appear here";
+          lightboxVisual.append(fallback);
         }
-        lightbox.showModal();
-      });
+      }
+      lightbox.showModal();
     });
 
-    closeButton?.addEventListener("click", () => lightbox.close());
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) lightbox.close();
+    closeButton?.addEventListener("click", () => {
+      if (lightbox instanceof HTMLDialogElement) lightbox.close();
     });
+    lightbox?.addEventListener("click", (event) => {
+      if (event.target === lightbox && lightbox instanceof HTMLDialogElement) lightbox.close();
+    });
+
+    const renderPhoto = (photo) => {
+      if (!photo || typeof photo !== "object" || Array.isArray(photo)) {
+        throw new Error("Each gallery photo must be an object.");
+      }
+      if (typeof photo.title !== "string" || !photo.title.trim()
+        || typeof photo.description !== "string"
+        || typeof photo.date !== "string"
+        || typeof photo.image !== "string" || !photo.image.trim()) {
+        throw new Error("Each gallery photo needs a title, description, date, and image path.");
+      }
+
+      const categoryKey = typeof photo.category === "string" ? photo.category.trim().toLowerCase() : "";
+      const category = galleryCategories[categoryKey];
+      if (!category) throw new Error(`Unknown gallery category: ${photo.category}.`);
+
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = `gallery-item gallery-tone-${category.slug}`;
+      item.dataset.category = category.slug;
+      item.dataset.title = photo.title;
+      item.dataset.description = photo.description;
+      item.setAttribute("aria-label", `Preview: ${photo.title}`);
+
+      const imageArea = document.createElement("span");
+      imageArea.className = "gallery-image";
+      const image = document.createElement("img");
+      image.src = photo.image;
+      image.alt = photo.title;
+      image.loading = "lazy";
+      const placeholderCopy = document.createElement("span");
+      placeholderCopy.className = "placeholder-copy";
+      placeholderCopy.append(document.createTextNode(category.placeholder));
+      const placeholderNote = document.createElement("small");
+      placeholderNote.textContent = "Upload approved photo";
+      placeholderCopy.append(placeholderNote);
+      if (photo.image.endsWith("gallery-placeholder.svg")) imageArea.classList.add("is-placeholder");
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        imageArea.classList.add("is-placeholder");
+      });
+      imageArea.append(image, placeholderCopy);
+
+      const caption = document.createElement("span");
+      caption.className = "gallery-caption";
+      const captionCopy = document.createElement("span");
+      const title = document.createElement("strong");
+      title.textContent = photo.title;
+      const description = document.createElement("span");
+      description.className = "gallery-description";
+      description.textContent = photo.description;
+      captionCopy.append(title, description);
+      const meta = document.createElement("span");
+      meta.className = "gallery-meta";
+      const badge = document.createElement("span");
+      badge.className = "gallery-category-badge";
+      badge.textContent = category.label;
+      meta.append(badge);
+      if (photo.date) {
+        const date = document.createElement("small");
+        date.className = "gallery-date";
+        date.textContent = photo.date;
+        meta.append(date);
+      }
+      const openIcon = document.createElement("span");
+      openIcon.className = "gallery-open";
+      openIcon.setAttribute("aria-hidden", "true");
+      openIcon.textContent = "↗";
+      meta.append(openIcon);
+      caption.append(captionCopy, meta);
+      item.append(imageArea, caption);
+      return item;
+    };
+
+    if (window.location.protocol === "file:") {
+      if (galleryStatus) {
+        galleryStatus.hidden = false;
+        galleryStatus.textContent = "Gallery photos load when the site is served over HTTP or HTTPS.";
+      }
+    } else {
+      fetch("data/gallery.json")
+        .then((response) => {
+          if (!response.ok) throw new Error(`Gallery photos returned ${response.status}.`);
+          return response.json();
+        })
+        .then((gallery) => {
+          if (!gallery || !Array.isArray(gallery.photos)) {
+            throw new Error('Gallery data must contain a "photos" list.');
+          }
+          const cards = gallery.photos.map(renderPhoto);
+          galleryGrid.replaceChildren(...cards);
+          applyGalleryFilter();
+          if (!cards.length && galleryStatus) {
+            galleryStatus.hidden = false;
+            galleryStatus.textContent = "No gallery photos have been added yet.";
+          }
+        })
+        .catch((error) => {
+          if (galleryStatus) {
+            galleryStatus.hidden = false;
+            galleryStatus.textContent = "Gallery photos could not be loaded. Please try again later.";
+          }
+          console.error("Unable to load gallery photos.", error);
+        });
+    }
   }
 
   const form = document.querySelector("[data-web3forms-form]");
